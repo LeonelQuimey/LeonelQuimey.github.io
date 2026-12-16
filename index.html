@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonel Quimey Paez · Data Engineer</title>
-<meta name="claude:search" content="Portfolio personal de una persona que trabaja como data engineer, con su experiencia, herramientas y un proyecto de pipeline ETL en Python. Página de una sola columna con una banda azul oscuro, un diagrama del pipeline como imagen principal y tarjetas de proyecto. Es un sitio tipo GitHub Pages o CV online.">
+<meta name="claude:search" content="Portfolio personal de una persona que trabaja como data engineer, con su experiencia, herramientas y proyectos de pipeline ETL y de conciliación de datos en Python y SQL. Página de una sola columna con una banda azul oscuro, un diagrama del pipeline como imagen principal y tarjetas de proyecto. Es un sitio tipo GitHub Pages o CV online.">
 <meta name="description" content="Portfolio de Leonel Quimey Paez, data engineer en Buenos Aires: SQL, Snowflake, Python, AWS y Microsoft Fabric.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:24px}
 .proj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--panel);border-radius:14px;padding:28px}
 .proj h3{font-size:24px;margin-bottom:10px}
+.proj + .proj{margin-top:20px}
 .proj ul{margin:0;padding-left:20px}
 .proj li{margin-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
@@ -100,6 +101,23 @@ footer{padding:40px 0;color:var(--soft);font-size:15px}
           <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">pytest</span><span class="tag">API REST</span></div>
           <p class="when">Próximos pasos: programarlo con Apache Airflow y cargarlo en Azure SQL o PostgreSQL.</p>
           <a class="btn main" href="https://github.com/LeonelQuimey/PortF">Código en GitHub</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div>
+          <h3>Conciliación de ventas contra pagos</h3>
+          <p>Compara lo que registra un sistema de ventas con lo que informa una pasarela de pagos y clasifica cada diferencia. Con los datos de ejemplo, 174 de 200 ventas quedan conciliadas y 31 registros pasan a un archivo de excepciones para revisar.</p>
+          <ul>
+            <li>Detecta ventas sin pago, cobros duplicados, montos distintos y pagos que no corresponden a ninguna venta.</li>
+            <li>La lógica de cruce está en una consulta SQL, fácil de leer y auditar.</li>
+            <li>Valida los archivos antes de cargarlos y acepta una tolerancia configurable por redondeo.</li>
+            <li>Pruebas automáticas con pytest para cada estado de la conciliación.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">pytest</span><span class="tag">Calidad de datos</span></div>
+          <p class="when">Próximos pasos: conciliar también por fecha de acreditación y programarlo con Apache Airflow.</p>
+          <a class="btn main" href="https://github.com/LeonelQuimey/conciliacion-ventas-pagos">Código en GitHub</a>
         </div>
       </div>
     </div>
